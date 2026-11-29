@@ -22,3 +22,66 @@ window = ZenovaBrowser()
 window.show()
 
 sys.exit(app.exec())
+
+import sys
+from PySide6.QtWidgets import (
+    QApplication, QMainWindow, QLineEdit,
+    QToolBar
+)
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QAction
+
+
+class ZenovaBrowser(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("ZENOVA Browser")
+        self.resize(1200, 750)
+
+        self.browser = QWebEngineView()
+        self.browser.setUrl(QUrl("https://www.google.com"))
+        self.setCentralWidget(self.browser)
+
+        toolbar = QToolBar("Navigation")
+        self.addToolBar(toolbar)
+
+        back = QAction("←", self)
+        back.triggered.connect(self.browser.back)
+        toolbar.addAction(back)
+
+        forward = QAction("→", self)
+        forward.triggered.connect(self.browser.forward)
+        toolbar.addAction(forward)
+
+        reload = QAction("⟳", self)
+        reload.triggered.connect(self.browser.reload)
+        toolbar.addAction(reload)
+
+        self.url_bar = QLineEdit()
+        self.url_bar.setPlaceholderText("Search or enter address...")
+        self.url_bar.returnPressed.connect(self.navigate)
+        toolbar.addWidget(self.url_bar)
+
+        self.browser.urlChanged.connect(
+            lambda url: self.url_bar.setText(url.toString())
+        )
+
+    def navigate(self):
+        text = self.url_bar.text()
+
+        if "." in text:
+            url = QUrl.fromUserInput(text)
+        else:
+            url = QUrl(
+                "https://www.google.com/search?q=" + text
+            )
+
+        self.browser.setUrl(url)
+
+
+app = QApplication(sys.argv)
+window = ZenovaBrowser()
+window.show()
+sys.exit(app.exec())
