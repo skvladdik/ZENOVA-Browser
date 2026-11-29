@@ -1,0 +1,24 @@
+import sys
+from PySide6.QtWidgets import QApplication, QMainWindow, QLineEdit
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtCore import QUrl
+
+
+class ZenovaBrowser(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("ZENOVA Browser")
+        self.resize(1200, 750)
+
+        self.browser = QWebEngineView()
+        self.browser.setUrl(QUrl("https://www.google.com"))
+
+        self.setCentralWidget(self.browser)
+
+
+app = QApplication(sys.argv)
+window = ZenovaBrowser()
+window.show()
+
+sys.exit(app.exec())
